@@ -15,3 +15,7 @@ with the section names of Conventional Changelog. The project follows
 - Adopt the testing policy in [docs/testing.md](docs/testing.md): four test
   levels, set by file name and build constraint, and a coverage floor per
   package. CI checks both.
+
+### Documentation
+
+- Follow the rename of `ocpi-core` to `ocpi` in the links.
