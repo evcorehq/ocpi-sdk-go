@@ -20,4 +20,6 @@ with the section names of Conventional Changelog. The project follows
 
 ### Documentation
 
+- The package comment tells what the SDK will do, and which packages to use for
+  a module until then.
 - Follow the rename of `ocpi-core` to `ocpi` in the links.
