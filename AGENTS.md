@@ -1,12 +1,12 @@
 # AGENTS.md
 
-This file is for people and coding agents who change `ocpi-sdk-go`. It
+This file is for people and coding agents who change `ocpisdk`. It
 lists the tools you need, the commands to run and the rules of the project.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the pull request process.
 
 ## What this repository is
 
-`ocpi-sdk-go` helps to write a module of the EVCore OCPI engine in Go.
+`ocpisdk` helps to write a module of the EVCore OCPI engine in Go.
 
 What belongs here:
 
@@ -16,9 +16,9 @@ What belongs here:
 
 What belongs to another piece. Do not add it here:
 
-- Define them: [ocpi-contract](https://github.com/evcorehq/ocpi-contract).
+- Define them: [ocpicontract](https://github.com/evcorehq/ocpicontract).
 - Hold a token or call another party:
-  [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway).
+  [ocpigateway](https://github.com/evcorehq/ocpigateway).
 - Know the objects of one module: `ocpi-module-<name>` and the OCPI types
   libraries.
 

@@ -1,11 +1,11 @@
-# ocpi-sdk-go
+# ocpisdk
 
-[![CI](https://github.com/evcorehq/ocpi-sdk-go/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpi-sdk-go/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpi-sdk-go.svg)](https://pkg.go.dev/github.com/evcorehq/ocpi-sdk-go)
-[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpi-sdk-go?logo=go)](#requirements)
+[![CI](https://github.com/evcorehq/ocpisdk/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpisdk/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpisdk.svg)](https://pkg.go.dev/github.com/evcorehq/ocpisdk)
+[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpisdk?logo=go)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-`ocpi-sdk-go` helps to write a module of the EVCore OCPI engine in Go.
+`ocpisdk` helps to write a module of the EVCore OCPI engine in Go.
 
 > **Status:** in development, before v1.0.0. The API can change in any
 > commit. [CHANGELOG.md](CHANGELOG.md) lists each change.
@@ -13,7 +13,7 @@
 ## Overview
 
 A module of the engine is a program that follows the
-[contract](https://github.com/evcorehq/ocpi-contract). This package takes the
+[contract](https://github.com/evcorehq/ocpicontract). This package takes the
 common work off its hands: it reads the party headers, writes the OCPI
 response envelope, handles pagination, and calls the Core API and the gateway.
 
@@ -24,11 +24,11 @@ Locations, and not before. Today the repository holds only its tooling.
 
 | It does | It never does, and where that lives |
 | --- | --- |
-| Read the party headers and write the OCPI response format | Define them: [ocpi-contract](https://github.com/evcorehq/ocpi-contract) |
-| Call the Core API and send requests through the gateway | Hold a token or call another party: [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway) |
+| Read the party headers and write the OCPI response format | Define them: [ocpicontract](https://github.com/evcorehq/ocpicontract) |
+| Call the Core API and send requests through the gateway | Hold a token or call another party: [ocpigateway](https://github.com/evcorehq/ocpigateway) |
 | Serve and follow paginated lists | Know the objects of one module: `ocpi-module-<name>` and the OCPI types libraries |
 
-`ocpi-sdk-go` is one piece of the EVCore OCPI engine. Every piece can be
+`ocpisdk` is one piece of the EVCore OCPI engine. Every piece can be
 used alone, by any project.
 
 ## Requirements
@@ -43,7 +43,7 @@ modules:
 
 | Module | Why |
 | --- | --- |
-| None | `ocpi-sdk-go` uses the standard library only. |
+| None | `ocpisdk` uses the standard library only. |
 
 ## Documentation
 
