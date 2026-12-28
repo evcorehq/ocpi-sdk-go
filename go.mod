@@ -1,3 +1,3 @@
-module github.com/evcorehq/ocpi-sdk-go
+module github.com/evcorehq/ocpisdk
 
 go 1.26.0
