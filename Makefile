@@ -2,7 +2,7 @@
 # the copies the same: the module path comes from go.mod, and a test
 # target runs nothing in a repository that has no test of its kind.
 
-MODULE := $(shell go list -m)
+MODULE := $(shell GOWORK=off go list -m)
 NAME := $(notdir $(MODULE))
 DATE := $(shell date +%Y)
 FUZZ_TIME ?= 5s
@@ -111,12 +111,12 @@ api-diff: ## List exported API changes compared with API_BASE (a git ref, defaul
 		git worktree remove --force reports/api-base; \
 		exit 0; \
 	fi; \
-	old="$$(cd reports/api-base && go list -m)"; \
+	old="$$(cd reports/api-base && GOWORK=off go list -m)"; \
 	if [ "$$old" != "$(MODULE)" ]; then \
 		echo "The module path changed from $$old to $(MODULE)."; status=0; \
 	else \
 		(cd reports/api-base && GOWORK=off $(APIDIFF) -m -w ../api-base.export $(MODULE)); status=$$?; \
-		if [ $$status -eq 0 ]; then $(APIDIFF) -m reports/api-base.export $(MODULE); status=$$?; fi; \
+		if [ $$status -eq 0 ]; then GOWORK=off $(APIDIFF) -m reports/api-base.export $(MODULE); status=$$?; fi; \
 	fi; \
 	git worktree remove --force reports/api-base; \
 	exit $$status
