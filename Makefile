@@ -146,11 +146,10 @@ format: ## Format Go code to maintain consistent styling across the codebase.
 	@gofmt -w .
 
 ##@ Documentation
-pkgsite: ## Start a local pkgsite server to browse Go documentation interactively.
+pkgsite: ## Run a local pkgsite server to browse Go documentation, until Ctrl-C.
 	@echo "Stopping any running pkgsite processes..."
 	@pkill pkgsite || true
-	@echo "Launching pkgsite in the background..."
-	@nohup pkgsite -http=:8080 . > /dev/null 2>&1 &
-	@echo "pkgsite server started. Open http://localhost:8080/$(MODULE)"
+	@echo "Starting pkgsite. Open http://localhost:8080/$(MODULE)"
+	@pkgsite -http=:8080 .
 
 .PHONY: help build test check test-unit test-functional test-integration test-e2e test-race test-coverage test-coverage-html test-example test-fuzz test-bench test-scripts api-diff release-check lint lint-levels lint-md format pkgsite
